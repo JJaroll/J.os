@@ -13,6 +13,7 @@
 import React from 'react';
 import {
   HelpCircle,
+  BookOpen,
   Folder,
   FolderOpen,
   FolderPlus,
@@ -200,7 +201,7 @@ import {
 // Map from string name → Lucide component
 const ICON_MAP: Record<string, React.ComponentType<LucideProps>> = {
   // Files & Folders
-  Folder, FolderOpen, FolderPlus,
+  Folder, FolderOpen, FolderPlus, BookOpen,
   File, FileText, FileCode, FileImage, FileArchive,
 
   //Animals

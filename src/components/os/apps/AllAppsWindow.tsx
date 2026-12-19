@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { Search } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
-import { getDesktopApps, type StrapiDesktopApp } from '@/services/strapi';
+import { getDesktopApps, type StrapiDesktopApp } from '@/services/content';
 import { getIcon } from '@/utils/iconMapper';
 
 const ORIGINAL_ICON_COLORS: Record<string, string> = {

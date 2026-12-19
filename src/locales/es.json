@@ -284,5 +284,15 @@
         "p4": "Desde el punto de vista biológico y taxonómico, las aves no solo descienden de los reptiles prehistóricos; son dinosaurios modernos (dinosaurios avianos, para ser exactos). Han estado entre nosotros todo este tiempo, dominando los cielos y, ocasionalmente, nuestros hogares.",
         "p5": "Así que piénsalo: cada vez que Impa y Vaati se ponen a cantar a todo pulmón, exigen tu atención, o te miran con esa actitud desafiante, no son simples mascotas. Son dos pequeños y orgullosos dinosaurios reclamando su dominio territorial.",
         "p6": "Gracias por explorar los directorios ocultos de J.OS. El sistema ha registrado exitosamente tu nivel de curiosidad. Puedes cerrar este archivo cuando estés listo para volver a la interfaz principal."
+    },
+    "blog": {
+        "title": "Blog",
+        "back": "Volver",
+        "empty": "Todavía no hay artículos.",
+        "all_tags": "Todos",
+        "min_read": "min de lectura",
+        "fallback_notice": "Este artículo aún no está traducido; se muestra en español.",
+        "loading_error": "No se pudo cargar el artículo.",
+        "sidebar_title": "Etiquetas"
     }
 }

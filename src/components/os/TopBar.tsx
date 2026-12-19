@@ -22,7 +22,7 @@ import {
     groupTopBarItemsByMenu,
     type StrapiTopBarItem,
     type GroupedTopBarItems,
-} from '@/services/strapi';
+} from '@/services/content';
 import { getIconComponent } from '@/utils/iconMapper';
 
 

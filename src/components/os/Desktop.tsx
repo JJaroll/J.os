@@ -24,7 +24,8 @@ import { useLanguage } from '@/context/LanguageContext';
 import { Image as ImageIcon, Info, RefreshCw } from 'lucide-react';
 import { useEffect, useState, useCallback } from 'react';
 import { useIsTablet, useIsMobile } from '@/hooks/useMediaQuery';
-import { getDesktopApps, type StrapiDesktopApp } from '@/services/strapi';
+import { getDesktopApps, type StrapiDesktopApp } from '@/services/content';
+import BlogWindow from './apps/BlogWindow';
 import { getIcon } from '@/utils/iconMapper';
 
 interface IconPosition {
@@ -43,6 +44,7 @@ const ORIGINAL_ICON_COLORS: Record<string, string> = {
     games: 'text-os-folder',
     browser: 'text-[#3b82f6]',
     music: 'text-blue-500 drop-shadow-md',
+    blog: 'text-emerald-500',
 };
 
 function strapiAppToIconData(app: StrapiDesktopApp, osTheme?: string, isDesktop?: boolean): AppIconData {
@@ -269,6 +271,14 @@ export default function Desktop() {
                 <MusicPlayerWindow />,
                 { size: { width: 340, height: 550 }, resizable: false }
             );
+        } else if (app.id === 'blog') {
+            const post = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('post') : null;
+            openWindow(
+                `window-${app.id}`,
+                app.label,
+                <BlogWindow initialSlug={post ?? undefined} />,
+                { size: { width: 900, height: 650 } }
+            );
         } else if (app.id === 'readme') {
             openWindow(
                 `window-${app.id}`,
@@ -426,7 +436,7 @@ export default function Desktop() {
                                     {appsLoading ? (
                                         <DesktopIconSkeleton count={5} />
                                     ) : translatedIcons.map((app, dynamicIndex) => {
-                                        const appIdsRight = ['trash', 'settings', 'terminal'];
+                                        const appIdsRight = ['trash', 'settings', 'terminal', 'blog'];
                                         const appIdsLeft = ['readme', 'projects', 'gallery', 'browser', 'games', 'music', 'contact'];
                                         const isRight = appIdsRight.includes(app.id);
                                         let index = isRight ? appIdsRight.indexOf(app.id) : appIdsLeft.indexOf(app.id);

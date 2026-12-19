@@ -1,0 +1,7 @@
+[
+  { "id": "aiterego", "category": "products",  "url": "https://jjaroll.itch.io/aiterego",  "iconName": "Bot",      "labels": { "es": "(AI)terego", "en": "(AI)terEgo", "ja": "(AI)terEgo" } },
+  { "id": "cv",       "category": "docs",      "url": "/assets/jarol_portfolio_cv.pdf",    "iconName": "FileText", "labels": { "es": "Curriculum", "en": "Resume", "ja": "履歴書" } },
+  { "id": "github",   "category": "community", "url": "https://github.com/JJaroll",        "iconName": "Github",   "labels": { "es": "Mi Github", "en": "My Github", "ja": "私のGitHub" } },
+  { "id": "cicada",   "category": "products",  "url": "https://github.com/JJaroll/Cicada", "iconName": "Bug",      "labels": { "es": "Cicada", "en": "Cicada", "ja": "Cicada" } },
+  { "id": "parrot",   "category": "products",  "url": "https://github.com/JJaroll/Parrot", "iconName": "Bird",     "labels": { "es": "Parrot", "en": "Parrot", "ja": "Parrot" } }
+]

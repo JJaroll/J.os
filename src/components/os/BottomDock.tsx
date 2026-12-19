@@ -10,7 +10,7 @@ import MusicPlayerWindow from './apps/MusicPlayerWindow';
 import { useIsTablet } from '@/hooks/useMediaQuery';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useLanguage } from '@/context/LanguageContext';
-import { getDesktopApps, type StrapiDesktopApp } from '@/services/strapi';
+import { getDesktopApps, type StrapiDesktopApp } from '@/services/content';
 import { getIcon } from '@/utils/iconMapper';
 
 interface DockApp {

@@ -284,5 +284,15 @@
         "p4": "From a biological and taxonomic point of view, birds are not only descended from prehistoric reptiles; they are modern dinosaurs (avian dinosaurs, to be exact). They have been among us all this time, dominating the skies and, occasionally, our homes.",
         "p5": "So think about it: every time Impa and Vaati start singing at the top of their lungs, demanding your attention, or looking at you with that defiant attitude, they are not simple pets. They are two small and proud dinosaurs claiming their territorial dominance.",
         "p6": "Thank you for exploring the hidden directories of J.OS. The system has successfully recorded your level of curiosity. You can close this file when you are ready to return to the main interface."
+    },
+    "blog": {
+        "title": "Blog",
+        "back": "Back",
+        "empty": "No articles yet.",
+        "all_tags": "All",
+        "min_read": "min read",
+        "fallback_notice": "This article is not translated yet; showing the Spanish version.",
+        "loading_error": "Could not load the article.",
+        "sidebar_title": "Tags"
     }
 }

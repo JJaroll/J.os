@@ -1,0 +1,13 @@
+[
+  { "appId": "games",    "iconName": "Gamepad2",  "labels": { "es": "Juegos",    "en": "Games",    "ja": "ゲーム" } },
+  { "appId": "projects", "iconName": "Folder",    "actionType": "window", "actionTarget": "AiteregoSuiteWindow", "showInDock": true, "labels": { "es": "Proyectos", "en": "Projects", "ja": "プロジェクト" } },
+  { "appId": "gallery",  "iconName": "Image",     "labels": { "es": "Galería",   "en": "Gallery",  "ja": "ギャラリー" } },
+  { "appId": "browser",  "iconName": "Globe",     "labels": { "es": "Navegador", "en": "Browser",  "ja": "ブラウザ" } },
+  { "appId": "trash",    "iconName": "Trash2",    "labels": { "es": "Papelera",  "en": "Trash",    "ja": "ごみ箱" } },
+  { "appId": "terminal", "iconName": "Terminal",  "labels": { "es": "Terminal",  "en": "Terminal", "ja": "ターミナル" } },
+  { "appId": "settings", "iconName": "Settings",  "showInDock": true, "labels": { "es": "Ajustes", "en": "Settings", "ja": "設定" } },
+  { "appId": "readme",   "iconName": "FileText",  "showInDock": true, "labels": { "es": "J.OS.md", "en": "J.OS.md", "ja": "J.OS.md" } },
+  { "appId": "contact",  "iconName": "Mail",      "showInDock": true, "labels": { "es": "Hablemos", "en": "Contact", "ja": "お問い合わせ" } },
+  { "appId": "music",    "iconName": "Music",     "showInDock": true, "labels": { "es": "Música", "en": "Music", "ja": "音楽" } },
+  { "appId": "blog",     "iconName": "BookOpen",  "labels": { "es": "Blog", "en": "Blog", "ja": "ブログ" } }
+]

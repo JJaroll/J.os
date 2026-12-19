@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { Search } from 'lucide-react';
 import { getIcon } from '@/utils/iconMapper';
 import { useLanguage } from '@/context/LanguageContext';
-import { getProjects, getStrapiMediaUrl, type StrapiProject } from '@/services/strapi';
+import { getProjects, getStrapiMediaUrl, type StrapiProject } from '@/services/content';
 
 // componente esqueleto
 
