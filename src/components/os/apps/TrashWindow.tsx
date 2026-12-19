@@ -29,10 +29,14 @@ export default function TrashWindow() {
         { id: 'trash-quickcalls', label: t('trash.file_quickcalls'), type: 'txt', icon: <FileText size={36} className="text-gray-500" /> },
         { id: 'trash-employee', label: t('trash.folder_employee'), type: 'folder', icon: <FolderIcon size={36} className="text-os-folder fill-current" /> },
         { id: 'trash-spicy', label: t('trash.video_spicy'), type: 'video', icon: <Video size={36} className="text-red-600" /> },
+        { id: 'trash-ideas', label: t('trash.file_ideas'), type: 'txt', icon: <FileText size={36} className="text-gray-500" /> },
+        { id: 'trash-draft', label: t('trash.file_draft'), type: 'md', icon: <FileCode size={36} className="text-blue-500" /> },
+        { id: 'trash-passwords', label: t('trash.file_passwords'), type: 'doc', icon: <Lock size={36} className="text-green-600" /> },
     ];
 
     const ARCHIVED: TrashItem[] = [
         { id: 'trash-ga3', label: 'GA3', type: 'corrupt', icon: <FileQuestion size={36} className="text-yellow-600" /> },
+        { id: 'trash-backup', label: t('trash.file_backup'), type: 'doc', icon: <FolderIcon size={36} className="text-amber-600" /> },
     ];
 
     const handleItemDoubleClick = (item: TrashItem) => {
@@ -46,6 +50,14 @@ export default function TrashWindow() {
                 break;
             case 'trash-quickcalls':
                 content = <TextViewer title={item.label} />;
+                windowProps.size = { width: 600, height: 400 };
+                break;
+            case 'trash-ideas':
+                content = <TextViewer title={item.label} initialContent={t('trash.file_ideas_content')} />;
+                windowProps.size = { width: 600, height: 400 };
+                break;
+            case 'trash-draft':
+                content = <TextViewer title={item.label} initialContent={t('trash.file_draft_content')} />;
                 windowProps.size = { width: 600, height: 400 };
                 break;
             case 'trash-employee':

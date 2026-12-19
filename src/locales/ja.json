@@ -58,6 +58,12 @@
         "file_quickcalls": "鳥類_プロトコル.txt",
         "folder_employee": "地球が平らであるという証拠",
         "video_spicy": "流出_映像_2025.mp4",
+        "file_ideas": "ボツ案.txt",
+        "file_ideas_content": "1. 俳句で時刻を知らせる時計。\n2. インターネット接続付きトースター（ボツ：すでにある）。\n3. Dockをサメにする。\n4. すべてのファイル名を「final_v2_決定版」にする。\n\nTODO：このうちどれを本当に完成させるか決める。",
+        "file_draft": "小説_下書き_v2.md",
+        "file_draft_content": "# 第1章\n\n最後の乗組員が目を覚ましたとき、船は三日間沈黙していた。\n\n（続きは存在しなかったコミットとともに失われた。）",
+        "file_passwords": "パスワード_決定版_FINAL.xlsx",
+        "file_backup": "バックアップ_2019.zip",
         "error_title": "このファイルを開けません",
         "error_desc": "このファイル形式に関連付けられたアプリケーションが見つからないか、ファイルが破損しています。"
     },

@@ -58,6 +58,12 @@
         "file_quickcalls": "avian_protocol.txt",
         "folder_employee": "Evidence that The Earth is FLAT",
         "video_spicy": "leaked_footage_2025.mp4",
+        "file_ideas": "discarded_ideas.txt",
+        "file_ideas_content": "1. A clock that tells the time in haiku.\n2. A toaster with internet access (discarded: already exists).\n3. Make the Dock a shark.\n4. Rename everything 'final_v2_definitive'.\n\nTODO: decide which of these ideas I actually finish.",
+        "file_draft": "novel_draft_v2.md",
+        "file_draft_content": "# Chapter 1\n\nThe ship had been silent for three days when the last crew member woke up.\n\n(The rest was lost in a commit that never existed.)",
+        "file_passwords": "passwords_definitive_FINAL.xlsx",
+        "file_backup": "backup_2019.zip",
         "error_title": "Cannot open this file",
         "error_desc": "The application associated with this file type could not be found or the file is corrupt."
     },

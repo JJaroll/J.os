@@ -58,6 +58,12 @@
         "file_quickcalls": "protocolo_aviar.txt",
         "folder_employee": "Pruebas de que la Tierra es PLANA",
         "video_spicy": "video_prohibido_2025.mp4",
+        "file_ideas": "ideas_descartadas.txt",
+        "file_ideas_content": "1. Un reloj que da la hora en haikus.\n2. Un tostador con conexión a internet (descartado: ya existe).\n3. Hacer que el Dock sea un tiburón.\n4. Renombrar todo como 'final_v2_definitivo'.\n\nPendiente: decidir cuál de estas ideas termino de verdad.",
+        "file_draft": "borrador_novela_v2.md",
+        "file_draft_content": "# Capítulo 1\n\nLa nave llevaba tres días en silencio cuando el último tripulante despertó.\n\n(El resto se perdió en un commit que nunca existió.)",
+        "file_passwords": "contraseñas_definitivas_FINAL.xlsx",
+        "file_backup": "respaldo_2019.zip",
         "error_title": "No se puede abrir este archivo",
         "error_desc": "La aplicación asociada con este tipo de archivo no pudo ser encontrada o el archivo está corrupto."
     },

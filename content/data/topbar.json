@@ -3,5 +3,8 @@
   { "id": "cv",       "category": "docs",      "url": "/assets/jarol_portfolio_cv.pdf",    "iconName": "FileText", "labels": { "es": "Curriculum", "en": "Resume", "ja": "履歴書" } },
   { "id": "github",   "category": "community", "url": "https://github.com/JJaroll",        "iconName": "Github",   "labels": { "es": "Mi Github", "en": "My Github", "ja": "私のGitHub" } },
   { "id": "cicada",   "category": "products",  "url": "https://github.com/JJaroll/Cicada", "iconName": "Bug",      "labels": { "es": "Cicada", "en": "Cicada", "ja": "Cicada" } },
-  { "id": "parrot",   "category": "products",  "url": "https://github.com/JJaroll/Parrot", "iconName": "Bird",     "labels": { "es": "Parrot", "en": "Parrot", "ja": "Parrot" } }
+  { "id": "parrot",   "category": "products",  "url": "https://github.com/JJaroll/Parrot", "iconName": "Bird",     "labels": { "es": "Parrot", "en": "Parrot", "ja": "Parrot" } },
+  { "id": "tools",     "category": "products",  "url": "https://tools.jjaroll.dev",         "iconName": "Package",  "labels": { "es": "Herramientas", "en": "Tools", "ja": "ツール" } },
+  { "id": "novedades", "category": "docs",      "url": "/blog",                             "iconName": "BookOpen", "labels": { "es": "Novedades (blog)", "en": "News (blog)", "ja": "お知らせ（ブログ）" } },
+  { "id": "itch",      "category": "community", "url": "https://jjaroll.itch.io",           "iconName": "Gamepad2", "labels": { "es": "Mi itch.io", "en": "My itch.io", "ja": "私のitch.io" } }
 ]
