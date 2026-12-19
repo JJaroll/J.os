@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Search } from 'lucide-react';
 import { getIcon } from '@/utils/iconMapper';
 import { useLanguage } from '@/context/LanguageContext';
 import { getProjects, getStrapiMediaUrl, type StrapiProject } from '@/services/content';
+import { NAVIGATE_SUB_EVENT, reportSubpath } from '@/hooks/useUrlSync';
 
 // componente esqueleto
 
@@ -49,13 +50,17 @@ function extractStrapiText(content: any): string {
     return String(content);
 }
 
-export default function JOSsuiteWindow() {
+export default function JOSsuiteWindow({ initialSlug }: { initialSlug?: string }) {
     const { t, language } = useLanguage();
 
     const [projects, setProjects] = useState<StrapiProject[]>([]);
     const [loading, setLoading] = useState(true);
 
     const [selectedProject, setSelectedProject] = useState<StrapiProject | null>(null);
+    // proyecto elegido a propósito (clic o URL): es el que aparece en /proyectos/<slug>
+    const [explicitSlug, setExplicitSlug] = useState<string | null>(initialSlug ?? null);
+    const explicitSlugRef = useRef(explicitSlug);
+    explicitSlugRef.current = explicitSlug;
     const [rightPanelWidth, setRightPanelWidth] = useState(260);
     const lastTouchTime = React.useRef<{ [id: string]: number }>({});
 
@@ -67,12 +72,30 @@ export default function JOSsuiteWindow() {
         getProjects(language).then((data) => {
             if (cancelled) return;
             setProjects(data);
-            if (data.length > 0) setSelectedProject(data[0]);
+            const wanted = explicitSlugRef.current ? data.find((p) => p.slug === explicitSlugRef.current) : null;
+            if (data.length > 0) setSelectedProject(wanted ?? data[0]);
             setLoading(false);
         });
 
         return () => { cancelled = true; };
     }, [language]);
+
+    // la URL sigue al proyecto elegido, y atrás/adelante lo cambian
+    useEffect(() => {
+        reportSubpath('projects', explicitSlug);
+        if (!explicitSlug) return;
+        const found = projects.find((p) => p.slug === explicitSlug);
+        if (found) setSelectedProject(found);
+    }, [explicitSlug, projects]);
+
+    useEffect(() => {
+        const onNavigate = (e: Event) => {
+            const { appId, sub } = (e as CustomEvent<{ appId: string; sub: string | null }>).detail;
+            if (appId === 'projects') setExplicitSlug(sub);
+        };
+        window.addEventListener(NAVIGATE_SUB_EVENT, onNavigate);
+        return () => window.removeEventListener(NAVIGATE_SUB_EVENT, onNavigate);
+    }, []);
 
     // doble click
     const handleAppInteraction = (e: React.MouseEvent | React.TouchEvent, project: StrapiProject) => {
@@ -86,6 +109,7 @@ export default function JOSsuiteWindow() {
             lastTouchTime.current[project.documentId] = 0;
         } else {
             setSelectedProject(project);
+            setExplicitSlug(project.slug);
             lastTouchTime.current[project.documentId] = now;
         }
     };

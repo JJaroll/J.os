@@ -5,7 +5,7 @@ import { OSProvider } from '@/context/OSContext';
 import BootSequence from '@/components/os/BootSequence';
 import { useState, useEffect } from 'react';
 
-export default function Home() {
+export default function OSRoot() {
   const [mounted, setMounted] = useState(false);
   const [bootCompleted, setBootCompleted] = useState(false);
 

@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, FileText, Loader2, Tag } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import MarkdownView from '@/components/os/MarkdownView';
+import { NAVIGATE_SUB_EVENT, reportSubpath } from '@/hooks/useUrlSync';
 import {
     getBlogIndex,
     getBlogPost,
@@ -24,6 +25,20 @@ export default function BlogWindow({ initialSlug }: { initialSlug?: string }) {
     const [post, setPost] = useState<BlogPost | null>(null);
     const [postLoading, setPostLoading] = useState(false);
     const [postError, setPostError] = useState(false);
+
+    // la URL (/blog/<slug>) sigue al artículo abierto, y atrás/adelante lo cambian
+    useEffect(() => {
+        reportSubpath('blog', slug);
+    }, [slug]);
+
+    useEffect(() => {
+        const onNavigate = (e: Event) => {
+            const { appId, sub } = (e as CustomEvent<{ appId: string; sub: string | null }>).detail;
+            if (appId === 'blog') setSlug(sub);
+        };
+        window.addEventListener(NAVIGATE_SUB_EVENT, onNavigate);
+        return () => window.removeEventListener(NAVIGATE_SUB_EVENT, onNavigate);
+    }, []);
 
     // lista de artículos en el idioma actual
     useEffect(() => {

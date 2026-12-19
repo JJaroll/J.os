@@ -1,7 +1,7 @@
 ---
 title: "Parrot"
 order: 6
-category: "IA"
+category: "AI"
 githubUrl: https://github.com/JJaroll/Parrot
 iconName: Bird
 iconColor: "oklch(66.6% 0.179 58.318)"

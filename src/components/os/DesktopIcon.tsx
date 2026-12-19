@@ -1,5 +1,6 @@
 'use client';
 
+import { buildPath } from '@/lib/routes';
 import React, { useState, useEffect } from 'react';
 import { motion, useMotionValue } from 'framer-motion';
 import * as ContextMenu from '@radix-ui/react-context-menu';
@@ -112,7 +113,7 @@ export default function DesktopIcon({
                             </ContextMenu.Item>
                             <ContextMenu.Item
                                 className="flex items-center px-4 py-1.5 outline-none cursor-pointer hover:bg-os-accent hover:text-white dark:hover:text-white group"
-                                onSelect={() => window.open(`/?app=${app.id}`, '_blank')}
+                                onSelect={() => window.open(buildPath(app.id), '_blank')}
                             >
                                 Abrir en nueva pestaña
                             </ContextMenu.Item>

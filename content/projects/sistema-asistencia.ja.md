@@ -7,4 +7,4 @@ iconName: SquareCheckBig
 iconColor: "oklch(76.8% 0.233 130.85)"
 cover: /assets/marcaje.png
 ---
-ポートフォリオ/サポート システムとして使用するための Web ベースのオペレーティング システム
+勤務の出退勤を記録する、自動化されたWebベースのシステム。

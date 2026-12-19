@@ -27,6 +27,7 @@ import { useIsTablet, useIsMobile } from '@/hooks/useMediaQuery';
 import { getDesktopApps, type StrapiDesktopApp } from '@/services/content';
 import BlogWindow from './apps/BlogWindow';
 import { getIcon } from '@/utils/iconMapper';
+import { useUrlSync } from '@/hooks/useUrlSync';
 
 interface IconPosition {
     deltaX: number;
@@ -212,12 +213,12 @@ export default function Desktop() {
         };
     }, [screensaver]);
 
-    const handleIconDoubleClick = (app: AppIconData) => {
+    const handleIconDoubleClick = (app: AppIconData, sub?: string | null) => {
         if (app.id === 'projects') {
             openWindow(
                 `window-${app.id}`,
                 `${app.label} - App`,
-                <JOSsuiteWindow />,
+                <JOSsuiteWindow initialSlug={sub ?? undefined} />,
                 { size: { width: 900, height: 600 } }
             );
         } else if (app.id === 'trash') {
@@ -272,11 +273,10 @@ export default function Desktop() {
                 { size: { width: 340, height: 550 }, resizable: false }
             );
         } else if (app.id === 'blog') {
-            const post = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('post') : null;
             openWindow(
                 `window-${app.id}`,
                 app.label,
-                <BlogWindow initialSlug={post ?? undefined} />,
+                <BlogWindow initialSlug={sub ?? undefined} />,
                 { size: { width: 900, height: 650 } }
             );
         } else if (app.id === 'readme') {
@@ -297,22 +297,17 @@ export default function Desktop() {
         }
     };
 
-    // abrir automaticamente una app desde la url (ej. /?app=gallery)
-    useEffect(() => {
-        if (typeof window !== 'undefined') {
-            const params = new URLSearchParams(window.location.search);
-            const appToOpen = params.get('app');
-            if (appToOpen) {
-                const app = translatedIcons.find(a => a.id === appToOpen);
-                if (app) {
-                    const isOpen = windows.some(w => w.id === app.id || w.id === `window-${app.id}`);
-                    if (!isOpen) {
-                        setTimeout(() => handleIconDoubleClick(app), 500);
-                    }
-                }
-            }
-        }
-    }, []);
+    // La URL sigue a la ventana en primer plano (/proyectos, /blog/<slug>, ...) y al revés:
+    // abrir la página en una ruta abre la app; atrás/adelante abre o cierra ventanas.
+    useUrlSync({
+        appsReady: !appsLoading && translatedIcons.length > 0,
+        openApp: (appId, sub) => {
+            const app = translatedIcons.find(a => a.id === appId);
+            if (!app) return false;
+            handleIconDoubleClick(app, sub);
+            return true;
+        },
+    });
 
     useEffect(() => {
         const handleOpenAppEvent = (e: Event) => {

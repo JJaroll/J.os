@@ -1,7 +1,7 @@
 ---
 title: "(AI)terEgo"
 order: 1
-category: "IA"
+category: "AI"
 githubUrl: https://github.com/JJaroll/Ai_terEgo
 iconName: Bot
 iconColor: "text-purple-500"
