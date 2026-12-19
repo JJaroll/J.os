@@ -277,7 +277,13 @@
         "flappybird_label": "Flappy OS",
         "flappybird_desc": "Toca para volar y evitar las tuberías.",
         "breakout_label": "Breakout",
-        "breakout_desc": "Rebota la pelota y rompe los bloques."
+        "breakout_desc": "Rebota la pelota y rompe los bloques.",
+        "dummyquest_label": "Dummy Quest",
+        "dummyquest_desc": "Juego de prueba para ver cómo queda una ficha nueva.",
+        "dummyroulette_label": "Dummy Roulette",
+        "dummyroulette_desc": "Otro juego de prueba para llenar la cuadrícula.",
+        "dummytap_label": "Dummy Tap",
+        "dummytap_desc": "Juego móvil de prueba."
     },
     "readme_viewer": {
         "error_title": "Error",

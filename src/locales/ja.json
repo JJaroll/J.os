@@ -277,7 +277,13 @@
         "flappybird_label": "フラッピー OS",
         "flappybird_desc": "タップして飛んで土管を避けよう。",
         "breakout_label": "ブロック崩し",
-        "breakout_desc": "ボールを跳ね返してブロックを壊そう。"
+        "breakout_desc": "ボールを跳ね返してブロックを壊そう。",
+        "dummyquest_label": "ダミークエスト",
+        "dummyquest_desc": "新しい項目の見た目を確認するためのテストゲーム。",
+        "dummyroulette_label": "ダミールーレット",
+        "dummyroulette_desc": "グリッドを埋めるためのもう1つのテストゲーム。",
+        "dummytap_label": "ダミータップ",
+        "dummytap_desc": "モバイル用のテストゲーム。"
     },
     "readme_viewer": {
         "error_title": "エラー",

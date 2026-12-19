@@ -277,7 +277,13 @@
         "flappybird_label": "Flappy OS",
         "flappybird_desc": "Tap to fly and avoid the pipes.",
         "breakout_label": "Breakout",
-        "breakout_desc": "Bounce the ball and break the blocks."
+        "breakout_desc": "Bounce the ball and break the blocks.",
+        "dummyquest_label": "Dummy Quest",
+        "dummyquest_desc": "Test game to preview how a new entry looks.",
+        "dummyroulette_label": "Dummy Roulette",
+        "dummyroulette_desc": "Another test game to fill the grid.",
+        "dummytap_label": "Dummy Tap",
+        "dummytap_desc": "Mobile test game."
     },
     "readme_viewer": {
         "error_title": "Error",

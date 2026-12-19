@@ -19,6 +19,10 @@ const IMAGES: GalleryImage[] = [
     { id: '6', url: '/6.jpg', title: 'Tranvía @jjaroll.35mm' },
     { id: '7', url: '/7.jpg', title: 'Juegos infantiles @jjaroll.35mm' },
     { id: '8', url: '/8.jpg', title: 'Primate @jjaroll.35mm' },
+    { id: 'd1', url: '/assets/galeria-dummy-1.svg', title: 'Foto dummy 1 (horizontal)' },
+    { id: 'd2', url: '/assets/galeria-dummy-2.svg', title: 'Foto dummy 2 (vertical)' },
+    { id: 'd3', url: '/assets/galeria-dummy-3.svg', title: 'Foto dummy 3 (horizontal)' },
+    { id: 'd4', url: '/assets/galeria-dummy-4.svg', title: 'Foto dummy 4 (cuadrada)' },
 ];
 
 export default function GalleryWindow() {

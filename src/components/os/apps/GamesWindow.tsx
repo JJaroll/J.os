@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import {
-    Gamepad2, Swords, Hexagon, CircleDashed, Shapes, Ghost, Puzzle, ArrowLeft, Bird, LayoutGrid, Calculator, Footprints
+    Gamepad2, Swords, Hexagon, CircleDashed, Shapes, Ghost, Puzzle, ArrowLeft, Bird, LayoutGrid, Calculator, Footprints, Rocket, Dices
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import PongGame from './games/PongGame';
@@ -33,13 +33,16 @@ const DESKTOP_GAMES: GameApp[] = [
     { id: 'pong', label: 'Pong', description: 'Juego deportivo de pong clásico.', icon: <CircleDashed size={36} />, color: '#22c55e', image: 'https://placehold.co/600x400/dcfce7/16a34a?text=Pong' },
     { id: 'rpg', label: 'Mini RPG', description: 'Una aventura te espera.', icon: <Swords size={36} />, color: '#f97316', image: 'https://placehold.co/600x400/ffedd5/ea580c?text=Mini+RPG' },
     { id: 'doom', label: 'DOOM', description: 'El clásico shooter en primera persona de 1993, jugable en línea.', icon: <img src="/doom.png" alt="DOOM" className="w-8 h-8 drop-shadow-md pixelated" />, color: '#7f1d1d', image: 'https://placehold.co/600x400/7f1d1d/ffffff?text=DOOM' },
+    { id: 'dummyquest', label: 'Dummy Quest', description: 'Juego de prueba.', icon: <Rocket size={36} />, color: '#d946ef', image: 'https://placehold.co/600x400/fae8ff/c026d3?text=Dummy+Quest' },
+    { id: 'dummyroulette', label: 'Dummy Roulette', description: 'Otro juego de prueba.', icon: <Dices size={36} />, color: '#14b8a6', image: 'https://placehold.co/600x400/ccfbf1/0d9488?text=Dummy+Roulette' },
 ];
 
 const MOBILE_GAMES: GameApp[] = [
     { id: '2048', label: '2048', description: 'Une los números para llegar a la ficha 2048.', icon: <Calculator size={36} />, color: '#edc22e', image: 'https://placehold.co/600x400/edc22e/ffffff?text=2048' },
     { id: 'dinorun', label: 'Dino Run', description: 'Salta obstáculos en esta carrera infinita.', icon: <Footprints size={36} />, color: '#535353', image: 'https://placehold.co/600x400/f7f7f7/535353?text=Dino+Run' },
     { id: 'flappybird', label: 'Flappy OS', description: 'Toca para volar y evitar las tuberías.', icon: <Bird size={36} />, color: '#f4c82c', image: 'https://placehold.co/600x400/71c5cf/ffffff?text=Flappy+OS' },
-    { id: 'breakout', label: 'Breakout', description: 'Rebota la pelota y rompe los bloques.', icon: <LayoutGrid size={36} />, color: '#38BDF8', image: 'https://placehold.co/600x400/38bdf8/ffffff?text=Breakout' }
+    { id: 'breakout', label: 'Breakout', description: 'Rebota la pelota y rompe los bloques.', icon: <LayoutGrid size={36} />, color: '#38BDF8', image: 'https://placehold.co/600x400/38bdf8/ffffff?text=Breakout' },
+    { id: 'dummytap', label: 'Dummy Tap', description: 'Juego móvil de prueba.', icon: <Dices size={36} />, color: '#f43f5e', image: 'https://placehold.co/600x400/ffe4e6/e11d48?text=Dummy+Tap' }
 ];
 
 export default function GamesWindow() {
