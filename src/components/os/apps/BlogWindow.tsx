@@ -28,8 +28,8 @@ export default function BlogWindow({ initialSlug }: { initialSlug?: string }) {
 
     // la URL (/blog/<slug>) sigue al artículo abierto, y atrás/adelante lo cambian
     useEffect(() => {
-        reportSubpath('blog', slug);
-    }, [slug]);
+        reportSubpath('blog', slug, post?.title);
+    }, [slug, post]);
 
     useEffect(() => {
         const onNavigate = (e: Event) => {

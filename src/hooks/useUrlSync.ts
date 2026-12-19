@@ -9,10 +9,13 @@ export const SUBPATH_EVENT = 'os:subpath';
 /** El historial (atrás/adelante) pide a una ventana abierta cambiar de sub-ruta */
 export const NAVIGATE_SUB_EVENT = 'os:navigate-sub';
 
-export function reportSubpath(appId: string, sub: string | null) {
+export function reportSubpath(appId: string, sub: string | null, title?: string) {
     if (typeof window === 'undefined') return;
-    window.dispatchEvent(new CustomEvent(SUBPATH_EVENT, { detail: { appId, sub } }));
+    window.dispatchEvent(new CustomEvent(SUBPATH_EVENT, { detail: { appId, sub, title } }));
 }
+
+const SITE_NAME = 'Jarol Espinoza';
+const HOME_TITLE = 'Jarol Espinoza | QA & AI Engineer | J.OS';
 
 interface UseUrlSyncOptions {
     /** true cuando ya están cargadas las apps del escritorio */
@@ -33,6 +36,7 @@ export function useUrlSync({ appsReady, openApp }: UseUrlSyncOptions) {
     const [initialHandled, setInitialHandled] = useState(false);
     const [subVersion, setSubVersion] = useState(0);
     const subpaths = useRef<Record<string, string | null>>({});
+    const subTitles = useRef<Record<string, string | undefined>>({});
     const replaceNext = useRef(false);
 
     // referencias a lo último, para los listeners
@@ -46,9 +50,10 @@ export function useUrlSync({ appsReady, openApp }: UseUrlSyncOptions) {
     // sub-rutas que reportan las ventanas
     useEffect(() => {
         const onSub = (e: Event) => {
-            const { appId, sub } = (e as CustomEvent<{ appId: string; sub: string | null }>).detail;
-            if (subpaths.current[appId] === sub) return;
+            const { appId, sub, title } = (e as CustomEvent<{ appId: string; sub: string | null; title?: string }>).detail;
+            if (subpaths.current[appId] === sub && subTitles.current[appId] === title) return;
             subpaths.current[appId] = sub;
+            subTitles.current[appId] = title;
             setSubVersion((v) => v + 1);
         };
         window.addEventListener(SUBPATH_EVENT, onSub);
@@ -87,11 +92,17 @@ export function useUrlSync({ appsReady, openApp }: UseUrlSyncOptions) {
         );
 
         let target = '/';
+        let title = HOME_TITLE;
         if (top) {
             const appId = windowIdToAppId(top.id);
             if (!appId) return; // ventana sin ruta (visor de PDF, etc.): no se toca la URL
-            target = buildPath(appId, subpaths.current[appId] ?? null);
+            const sub = subpaths.current[appId] ?? null;
+            target = buildPath(appId, sub);
+            const pageTitle = (sub && subTitles.current[appId]) || top.title.replace(/ - App$/, '');
+            title = `${pageTitle} | ${SITE_NAME}`;
         }
+        // el servidor solo fija el título al cargar la página; aquí lo seguimos al navegar
+        document.title = title;
 
         const hasLegacyQuery = new URLSearchParams(window.location.search).has('app');
         if (window.location.pathname === target && !hasLegacyQuery) return;

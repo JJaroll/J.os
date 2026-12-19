@@ -82,9 +82,8 @@ export default function JOSsuiteWindow({ initialSlug }: { initialSlug?: string }
 
     // la URL sigue al proyecto elegido, y atrás/adelante lo cambian
     useEffect(() => {
-        reportSubpath('projects', explicitSlug);
-        if (!explicitSlug) return;
-        const found = projects.find((p) => p.slug === explicitSlug);
+        const found = explicitSlug ? projects.find((p) => p.slug === explicitSlug) : undefined;
+        reportSubpath('projects', explicitSlug, found?.title);
         if (found) setSelectedProject(found);
     }, [explicitSlug, projects]);
 
