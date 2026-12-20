@@ -303,7 +303,7 @@ export default function BlogWindow({ initialSlug }: { initialSlug?: string }) {
 
                 {!loading && posts.length > 0 && (
                     <p className="text-xs text-os-text/60 mb-3 max-w-3xl">
-                        {t('blog.results').replace('{count}', String(visible.length))}
+                        {visible.length === 1 ? t('blog.result_one') : t('blog.results').replace('{count}', String(visible.length))}
                     </p>
                 )}
 

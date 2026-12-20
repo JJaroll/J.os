@@ -326,6 +326,7 @@
         "oldest": "古い順",
         "clear": "フィルターをクリア",
         "results": "{count}件の記事",
+        "result_one": "1件の記事",
         "no_results": "条件に一致する記事がありません。"
     }
 }

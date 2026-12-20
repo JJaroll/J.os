@@ -326,6 +326,7 @@
         "oldest": "Más antiguos primero",
         "clear": "Limpiar filtros",
         "results": "{count} artículos",
+        "result_one": "1 artículo",
         "no_results": "Ningún artículo coincide con los filtros."
     }
 }

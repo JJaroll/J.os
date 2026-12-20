@@ -326,6 +326,7 @@
         "oldest": "Oldest first",
         "clear": "Clear filters",
         "results": "{count} articles",
+        "result_one": "1 article",
         "no_results": "No articles match the filters."
     }
 }
