@@ -313,6 +313,19 @@
         "min_read": "分で読めます",
         "fallback_notice": "この記事はまだ翻訳されていません。スペイン語版を表示しています。",
         "loading_error": "記事を読み込めませんでした。",
-        "sidebar_title": "タグ"
+        "sidebar_title": "タグ",
+        "filters": "フィルター",
+        "tags": "タグ",
+        "date": "日付",
+        "year": "年",
+        "month": "月",
+        "all_years": "すべての年",
+        "all_months": "すべての月",
+        "order": "並び順",
+        "newest": "新しい順",
+        "oldest": "古い順",
+        "clear": "フィルターをクリア",
+        "results": "{count}件の記事",
+        "no_results": "条件に一致する記事がありません。"
     }
 }

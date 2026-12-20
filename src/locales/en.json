@@ -313,6 +313,19 @@
         "min_read": "min read",
         "fallback_notice": "This article is not translated yet; showing the Spanish version.",
         "loading_error": "Could not load the article.",
-        "sidebar_title": "Tags"
+        "sidebar_title": "Tags",
+        "filters": "Filters",
+        "tags": "Tags",
+        "date": "Date",
+        "year": "Year",
+        "month": "Month",
+        "all_years": "All years",
+        "all_months": "All months",
+        "order": "Order",
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "clear": "Clear filters",
+        "results": "{count} articles",
+        "no_results": "No articles match the filters."
     }
 }

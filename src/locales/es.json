@@ -313,6 +313,19 @@
         "min_read": "min de lectura",
         "fallback_notice": "Este artículo aún no está traducido; se muestra en español.",
         "loading_error": "No se pudo cargar el artículo.",
-        "sidebar_title": "Etiquetas"
+        "sidebar_title": "Etiquetas",
+        "filters": "Filtros",
+        "tags": "Etiquetas",
+        "date": "Fecha",
+        "year": "Año",
+        "month": "Mes",
+        "all_years": "Todos los años",
+        "all_months": "Todos los meses",
+        "order": "Orden",
+        "newest": "Más recientes primero",
+        "oldest": "Más antiguos primero",
+        "clear": "Limpiar filtros",
+        "results": "{count} artículos",
+        "no_results": "Ningún artículo coincide con los filtros."
     }
 }
