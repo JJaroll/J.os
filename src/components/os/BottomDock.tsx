@@ -132,7 +132,7 @@ export default function BottomDock() {
 
     return (
         <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[9998] flex">
-            <div className="os-dock flex items-center gap-2 px-4 py-3 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl shadow-lg">
+            <div className="os-dock flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-3 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl shadow-lg">
                 {loading ? (
                     <DockSkeleton count={4} />
                 ) : (
@@ -142,7 +142,7 @@ export default function BottomDock() {
                             <div key={app.id} className="relative flex flex-col items-center group">
                                 <button
                                     onClick={() => handleIconClick(app.id)}
-                                    className="os-dock-item w-14 h-14 flex items-center justify-center rounded-2xl shadow-sm hover:scale-110 active:scale-95 transition-all duration-200"
+                                    className="os-dock-item w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center rounded-2xl shadow-sm hover:scale-110 active:scale-95 transition-all duration-200"
                                 >
                                     {app.icon}
                                 </button>
@@ -157,9 +157,9 @@ export default function BottomDock() {
                     })
                 )}
 
-                <div className="w-[1px] h-10 bg-white/20 dark:bg-white/10 mx-1" />
+                <div className="hidden sm:block w-[1px] h-10 bg-white/20 dark:bg-white/10 mx-1" />
 
-                <div className="relative flex flex-col items-center group">
+                <div className="relative hidden sm:flex flex-col items-center group">
                     <div className="os-dock-item flex items-center justify-center rounded-2xl shadow-sm hover:scale-110 active:scale-95 transition-all duration-200">
                         <LanguageSwitcher direction="up" />
                     </div>
