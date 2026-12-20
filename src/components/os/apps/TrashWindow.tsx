@@ -13,6 +13,7 @@ import TextViewer from '@/components/os/apps/viewers/TextViewer';
 import FolderViewer from '@/components/os/apps/viewers/FolderViewer';
 import VideoViewer from '@/components/os/apps/viewers/VideoViewer';
 import BsodViewer from '@/components/os/apps/viewers/BsodViewer';
+import { useIsMobile } from '@/hooks/useMediaQuery';
 
 interface TrashItem {
     id: string;
@@ -24,6 +25,7 @@ interface TrashItem {
 export default function TrashWindow() {
     const { openWindow } = useOS();
     const { t } = useLanguage();
+    const isMobile = useIsMobile();
 
     const RECENTLY_DELETED: TrashItem[] = [
         { id: 'trash-quickcalls', label: t('trash.file_quickcalls'), type: 'txt', icon: <FileText size={36} className="text-gray-500" /> },
@@ -90,6 +92,7 @@ export default function TrashWindow() {
         <div
             key={item.id}
             className="flex flex-col items-center w-24 p-2 cursor-pointer hover:bg-os-accent/20 rounded-md transition-colors"
+            onClick={isMobile ? () => handleItemDoubleClick(item) : undefined}
             onDoubleClick={() => handleItemDoubleClick(item)}
         >
             <div className="flex items-center justify-center w-14 h-14 mb-1 transition-colors drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]">

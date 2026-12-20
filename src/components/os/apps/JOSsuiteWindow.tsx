@@ -6,6 +6,8 @@ import { getIcon } from '@/utils/iconMapper';
 import { useLanguage } from '@/context/LanguageContext';
 import { getProjects, getStrapiMediaUrl, type StrapiProject } from '@/services/content';
 import { NAVIGATE_SUB_EVENT, reportSubpath } from '@/hooks/useUrlSync';
+import { useIsMobile } from '@/hooks/useMediaQuery';
+import { setMobileBack } from '@/lib/mobileNav';
 
 // componente esqueleto
 
@@ -52,6 +54,7 @@ function extractStrapiText(content: any): string {
 
 export default function JOSsuiteWindow({ initialSlug }: { initialSlug?: string }) {
     const { t, language } = useLanguage();
+    const isMobile = useIsMobile();
 
     const [projects, setProjects] = useState<StrapiProject[]>([]);
     const [loading, setLoading] = useState(true);
@@ -96,13 +99,22 @@ export default function JOSsuiteWindow({ initialSlug }: { initialSlug?: string }
         return () => window.removeEventListener(NAVIGATE_SUB_EVENT, onNavigate);
     }, []);
 
+    // en móvil, el detalle de un proyecto es una pantalla; ‹ vuelve a la lista
+    useEffect(() => {
+        if (isMobile && explicitSlug) {
+            setMobileBack('projects', { goBack: () => setExplicitSlug(null) });
+            return () => setMobileBack('projects', null);
+        }
+        setMobileBack('projects', null);
+    }, [isMobile, explicitSlug]);
+
     // doble click
     const handleAppInteraction = (e: React.MouseEvent | React.TouchEvent, project: StrapiProject) => {
         const now = Date.now();
         const lastTime = lastTouchTime.current[project.documentId] || 0;
         const DOUBLE_TAP_DELAY = 300;
 
-        if (now - lastTime < DOUBLE_TAP_DELAY) {
+        if (!isMobile && now - lastTime < DOUBLE_TAP_DELAY) {
             const link = project.githuburl || (project as any).githubUrl;
             if (link) window.open(link, '_blank', 'noopener,noreferrer');
             lastTouchTime.current[project.documentId] = 0;
@@ -147,6 +159,82 @@ export default function JOSsuiteWindow({ initialSlug }: { initialSlug?: string }
         });
         return groups;
     }, [projects]);
+
+    const detailContent = loading ? (
+        <DetailPanelSkeleton />
+    ) : selectedProject ? (
+        <div className="h-full flex flex-col relative">
+            <div className="flex-1 overflow-y-auto overflow-x-hidden flex flex-col pt-8 pb-32">
+                <div className="flex flex-col items-center px-8 w-full">
+                    <div className="mb-6 w-20 h-20 rounded-xl border-2 border-os-border shadow-[4px_4px_0px_var(--os-border)] bg-os-panel/60 flex items-center justify-center transition-all">
+                        {selectedProject.iconName ? (
+                            getIcon(selectedProject.iconName, {
+                                size: 40,
+                                className: selectedProject.iconColor?.startsWith('text-') ? selectedProject.iconColor : 'text-os-text/50',
+                                color: selectedProject.iconColor?.startsWith('text-') ? undefined : selectedProject.iconColor
+                            })
+                        ) : (
+                            <Search size={32} strokeWidth={1.5} className="text-os-text/30" />
+                        )}
+                    </div>
+
+                    <h2 className="text-xl font-bold text-os-panel-text mb-2 text-center transition-colors">
+                        {selectedProject.title}
+                    </h2>
+                    <p className="text-center text-os-text/80 mb-6 text-sm transition-colors whitespace-pre-wrap">
+                        {extractStrapiText(selectedProject.description)}
+                    </p>
+                </div>
+
+                {/* Banner proyecto */}
+                <div className="w-full px-4 mb-4">
+                    {selectedImageUrl ? (
+                        <div className="w-full rounded-lg overflow-hidden border border-os-border shadow-md">
+                            <img
+                                src={selectedImageUrl}
+                                alt={`${selectedProject.title} preview`}
+                                className="w-full h-auto object-cover"
+                            />
+                        </div>
+                    ) : (
+                        <div className="w-full h-32 bg-os-panel/40 flex items-center justify-center text-os-text/20 rounded-lg border border-os-border">
+                            <Search size={40} strokeWidth={1} />
+                        </div>
+                    )}
+                </div>
+            </div>
+
+            <div className="absolute bottom-0 left-0 right-0 z-20 pointer-events-none">
+                <div className="h-24 w-full bg-gradient-to-t from-os-panel to-transparent transition-colors" />
+                <div className="bg-os-panel px-8 pb-8 pointer-events-auto transition-colors">
+                    <button
+                        onClick={() => {
+                            const link = selectedProject.githuburl || (selectedProject as any).githubUrl;
+                            if (link) window.open(link, '_blank', 'noopener,noreferrer');
+                        }}
+                        disabled={!(selectedProject.githuburl || (selectedProject as any).githubUrl)}
+                        className="w-full py-2 px-4 bg-[#f0a92b] hover:bg-[#eab308] border-2 border-slate-800 rounded-md font-bold shadow-[2px_2px_0px_#1e293b] active:shadow-none active:translate-y-[2px] active:translate-x-[2px] transition-all text-gray-900 disabled:opacity-40 disabled:cursor-not-allowed"
+                    >
+                        {t('aiterego.open_page')}
+                    </button>
+                </div>
+            </div>
+        </div>
+    ) : (
+        <div className="flex-1 flex flex-col items-center justify-center text-gray-400 p-8">
+            <Search size={48} className="mb-4 opacity-50" />
+            <p className="text-center">{t('aiterego.empty_selection')}</p>
+        </div>
+    );
+
+    // móvil: con un proyecto elegido se muestra su detalle a pantalla completa
+    if (isMobile && explicitSlug) {
+        return (
+            <div className="w-full h-full bg-os-panel text-os-panel-text font-sans text-sm select-none overflow-hidden">
+                {detailContent}
+            </div>
+        );
+    }
 
     return (
         <div className="flex w-full h-full bg-os-panel text-os-panel-text font-sans text-sm select-none overflow-hidden @container transition-colors">
@@ -237,72 +325,7 @@ export default function JOSsuiteWindow({ initialSlug }: { initialSlug?: string }
                     onPointerDown={startResizeRight}
                 />
 
-                {loading ? (
-                    <DetailPanelSkeleton />
-                ) : selectedProject ? (
-                    <div className="h-full flex flex-col relative">
-                        <div className="flex-1 overflow-y-auto overflow-x-hidden flex flex-col pt-8 pb-32">
-                            <div className="flex flex-col items-center px-8 w-full">
-                                <div className="mb-6 w-20 h-20 rounded-xl border-2 border-os-border shadow-[4px_4px_0px_var(--os-border)] bg-os-panel/60 flex items-center justify-center transition-all">
-                                    {selectedProject.iconName ? (
-                                        getIcon(selectedProject.iconName, {
-                                            size: 40,
-                                            className: selectedProject.iconColor?.startsWith('text-') ? selectedProject.iconColor : 'text-os-text/50',
-                                            color: selectedProject.iconColor?.startsWith('text-') ? undefined : selectedProject.iconColor
-                                        })
-                                    ) : (
-                                        <Search size={32} strokeWidth={1.5} className="text-os-text/30" />
-                                    )}
-                                </div>
-
-                                <h2 className="text-xl font-bold text-os-panel-text mb-2 text-center transition-colors">
-                                    {selectedProject.title}
-                                </h2>
-                                <p className="text-center text-os-text/80 mb-6 text-sm transition-colors whitespace-pre-wrap">
-                                    {extractStrapiText(selectedProject.description)}
-                                </p>
-                            </div>
-
-                            {/* Banner proyecto */}
-                            <div className="w-full px-4 mb-4">
-                                {selectedImageUrl ? (
-                                    <div className="w-full rounded-lg overflow-hidden border border-os-border shadow-md">
-                                        <img
-                                            src={selectedImageUrl}
-                                            alt={`${selectedProject.title} preview`}
-                                            className="w-full h-auto object-cover"
-                                        />
-                                    </div>
-                                ) : (
-                                    <div className="w-full h-32 bg-os-panel/40 flex items-center justify-center text-os-text/20 rounded-lg border border-os-border">
-                                        <Search size={40} strokeWidth={1} />
-                                    </div>
-                                )}
-                            </div>
-                        </div>
-
-                        <div className="absolute bottom-0 left-0 right-0 z-20 pointer-events-none">
-                            <div className="h-24 w-full bg-gradient-to-t from-os-panel to-transparent transition-colors" />
-                            <div className="bg-os-panel px-8 pb-8 pointer-events-auto transition-colors">
-                                <button
-                                    onClick={() => {
-                                        const link = selectedProject.githuburl || (selectedProject as any).githubUrl;
-                                        if (link) window.open(link, '_blank', 'noopener,noreferrer');
-                                    }}
-                                    disabled={!(selectedProject.githuburl || (selectedProject as any).githubUrl)}
-                                    className="w-full py-2 px-4 bg-[#f0a92b] hover:bg-[#eab308] border-2 border-slate-800 rounded-md font-bold shadow-[2px_2px_0px_#1e293b] active:shadow-none active:translate-y-[2px] active:translate-x-[2px] transition-all text-gray-900 disabled:opacity-40 disabled:cursor-not-allowed"
-                                >
-                                    {t('aiterego.open_page')}
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                ) : (
-                    <div className="flex-1 flex flex-col items-center justify-center text-gray-400 p-8">
-                        <Search size={48} className="mb-4 opacity-50" />
-                        <p className="text-center">{t('aiterego.empty_selection')}</p>
-                    </div>
-                )}
+                {detailContent}
             </div>
         </div>
     );

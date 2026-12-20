@@ -5,6 +5,8 @@ import {
     Gamepad2, Swords, Hexagon, CircleDashed, Shapes, Ghost, Puzzle, ArrowLeft, Bird, LayoutGrid, Calculator, Footprints, Rocket, Dices
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
+import { useIsMobile } from '@/hooks/useMediaQuery';
+import { setMobileBack } from '@/lib/mobileNav';
 import PongGame from './games/PongGame';
 import MinesweeperGame from './games/MinesweeperGame';
 import SolitaireGame from './games/SolitaireGame';
@@ -50,6 +52,8 @@ export default function GamesWindow() {
     const [activeGame, setActiveGame] = useState<string | null>(null);
     const [rightPanelWidth, setRightPanelWidth] = useState(260);
     const [isMobile, setIsMobile] = useState(false);
+    const isPhone = useIsMobile();
+    const [detailOpen, setDetailOpen] = useState(false);
     const [lastClickTime, setLastClickTime] = useState<number>(0);
     const { t } = useLanguage();
     const translateGame = (game: GameApp) => ({
@@ -67,6 +71,19 @@ export default function GamesWindow() {
         window.addEventListener('resize', checkMobile);
         return () => window.removeEventListener('resize', checkMobile);
     }, []);
+
+    useEffect(() => {
+        if (isPhone && (activeGame || detailOpen)) {
+            setMobileBack('games', {
+                goBack: () => {
+                    if (activeGame) setActiveGame(null);
+                    else setDetailOpen(false);
+                },
+            });
+            return () => setMobileBack('games', null);
+        }
+        setMobileBack('games', null);
+    }, [isPhone, activeGame, detailOpen]);
 
     const currentGamesList = isMobile ? translatedMobileGames : translatedDesktopGames;
 
@@ -94,7 +111,7 @@ export default function GamesWindow() {
         <div className="flex w-full h-full bg-os-bg text-os-text font-sans text-sm transition-colors overflow-hidden">
 
             {/* Área Principal */}
-            <div className="flex-1 overflow-y-auto px-6 py-6 custom-scrollbar scroll-smooth transition-colors">
+            <div className={`flex-1 overflow-y-auto px-6 py-6 custom-scrollbar scroll-smooth transition-colors ${isPhone && detailOpen ? 'hidden' : ''}`}>
                 <div className="mb-8">
                     <h2 className="text-xl font-bold text-os-text mb-4">{t('games_window.title')}</h2>
                     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -103,6 +120,10 @@ export default function GamesWindow() {
                                 key={game.id}
                                 onClick={() => {
                                     setSelectedGame(game);
+                                    if (isPhone) {
+                                        setDetailOpen(true);
+                                        return;
+                                    }
                                     const now = Date.now();
                                     if (now - lastClickTime < 300) {
                                         if (['pong', 'minesweeper', 'solitaire', 'pacman', 'tetris', 'flappybird', 'breakout', '2048', 'dinorun', 'doom'].includes(game.id)) {
@@ -134,15 +155,19 @@ export default function GamesWindow() {
             </div>
 
             {/* Panel derecho de detalles */}
-            {selectedGame && (
+            {selectedGame && (!isPhone || detailOpen) && (
                 <div
-                    className="relative flex-none bg-os-panel border-l border-os-border transition-colors hidden sm:block overflow-y-auto"
-                    style={{ width: rightPanelWidth }}
+                    className={isPhone
+                        ? 'relative flex-1 bg-os-panel transition-colors overflow-y-auto'
+                        : 'relative flex-none bg-os-panel border-l border-os-border transition-colors hidden sm:block overflow-y-auto'}
+                    style={isPhone ? undefined : { width: rightPanelWidth }}
                 >
-                    <div
-                        className="absolute top-0 bottom-0 left-0 w-1 cursor-col-resize hover:bg-os-accent/50 active:bg-os-accent transition-colors hidden sm:block"
-                        onPointerDown={startResizeRight}
-                    />
+                    {!isPhone && (
+                        <div
+                            className="absolute top-0 bottom-0 left-0 w-1 cursor-col-resize hover:bg-os-accent/50 active:bg-os-accent transition-colors hidden sm:block"
+                            onPointerDown={startResizeRight}
+                        />
+                    )}
 
                     <div className="p-6">
                         <img

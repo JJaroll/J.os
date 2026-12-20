@@ -50,6 +50,14 @@
     "gallery": {
         "title": "Fotos"
     },
+    "mobile": {
+        "menu": "Menú",
+        "back": "Atrás",
+        "home": "Inicio",
+        "language": "Idioma",
+        "system": "Sistema",
+        "close": "Cerrar"
+    },
     "trash": {
         "title": "Papelera",
         "archive_info": "Los archivos nunca se borrarán permanentemente gracias a Internet Archive.",

@@ -50,6 +50,14 @@
     "gallery": {
         "title": "Photos"
     },
+    "mobile": {
+        "menu": "Menu",
+        "back": "Back",
+        "home": "Home",
+        "language": "Language",
+        "system": "System",
+        "close": "Close"
+    },
     "trash": {
         "title": "Trash",
         "archive_info": "Files will never be permanently deleted thanks to the Internet Archive.",

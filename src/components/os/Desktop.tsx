@@ -10,6 +10,7 @@ import JOSsuiteWindow from '@/components/os/apps/JOSsuiteWindow';
 import TrashWindow from '@/components/os/apps/TrashWindow';
 import DisplayOptionsWindow, { DESKTOP_BACKGROUNDS } from '@/components/os/apps/DisplayOptionsWindow';
 import BottomDock from './BottomDock';
+import MobileStatusBar from './MobileStatusBar';
 import Screensaver from './apps/Screensaver';
 import TerminalApp from '@/components/os/apps/TerminalApp';
 import ContactWindow from '@/components/os/apps/ContactWindow';
@@ -379,12 +380,13 @@ export default function Desktop() {
                     <TopBar />
                 </div>
             )}
+            {isTablet && <MobileStatusBar />}
 
             {/* escritorio con menú contextual*/}
             {isTablet ? (
                 <div
                     ref={constraintsRef}
-                    className={`absolute inset-x-0 bottom-0 ${isMobile ? 'top-0' : 'top-[32px] md:top-0 lg:top-[32px]'} md:bottom-[80px] lg:bottom-0`}
+                    className="absolute inset-x-0 bottom-0 top-[calc(32px+env(safe-area-inset-top))] md:bottom-[80px] lg:bottom-0"
                     onContextMenu={(e) => e.preventDefault()}
                 >
                     {/* arreglo de iconos en tablet */}

@@ -50,6 +50,14 @@
     "gallery": {
         "title": "写真"
     },
+    "mobile": {
+        "menu": "メニュー",
+        "back": "戻る",
+        "home": "ホーム",
+        "language": "言語",
+        "system": "システム",
+        "close": "閉じる"
+    },
     "trash": {
         "title": "ゴミ箱",
         "archive_info": "Internet Archiveのおかげで、ファイルが永久に削除されることはありません。",

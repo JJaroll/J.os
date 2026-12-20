@@ -7,7 +7,7 @@ import ReadmeViewerApp from './apps/ReadmeViewerApp';
 import DisplayOptionsWindow from './apps/DisplayOptionsWindow';
 import ContactWindow from './apps/ContactWindow';
 import MusicPlayerWindow from './apps/MusicPlayerWindow';
-import { useIsTablet } from '@/hooks/useMediaQuery';
+import { useIsTablet, useIsMobile } from '@/hooks/useMediaQuery';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useLanguage } from '@/context/LanguageContext';
 import { getDesktopApps, type StrapiDesktopApp } from '@/services/content';
@@ -56,6 +56,7 @@ export default function BottomDock() {
     const { openWindow, windows } = useOS();
     const { language } = useLanguage();
     const isTablet = useIsTablet();
+    const isMobile = useIsMobile();
 
     const [dockApps, setDockApps] = useState<DockApp[]>([]);
     const [loading, setLoading] = useState(true);
@@ -75,6 +76,8 @@ export default function BottomDock() {
     }, [language]);
 
     if (!isTablet) return null;
+    // en móvil, con una app abierta, la barra de navegación de la ventana hace de ‹ Inicio
+    if (isMobile && windows.some((w) => !w.minimized)) return null;
 
     const handleIconClick = (appId: string) => {
         const appInfo = dockApps.find(i => i.id === appId);

@@ -3,8 +3,53 @@
 import React, { useRef } from 'react';
 import { motion, useDragControls } from 'framer-motion';
 import { useOS, AppWindow } from '@/context/OSContext';
-import { X, Minus, Square } from 'lucide-react';
+import { X, Minus, Square, ChevronLeft } from 'lucide-react';
 import { useIsTablet, useIsMobile } from '@/hooks/useMediaQuery';
+import { useLanguage } from '@/context/LanguageContext';
+import { useMobileBack } from '@/lib/mobileNav';
+import { windowIdToAppId } from '@/lib/routes';
+
+const cleanTitle = (title: string) => title.replace(/ - App$/, '');
+
+/** Ventana en móvil: una app a pantalla completa con barra de navegación estilo iOS */
+function MobileWindow({ window: w }: { window: AppWindow }) {
+    const { windows, focusWindow, closeWindow } = useOS();
+    const { t } = useLanguage();
+    const back = useMobileBack(windowIdToAppId(w.id));
+
+    // si hay otra ventana debajo, el botón vuelve a ella; si no, al inicio
+    const below = windows
+        .filter((o) => o.id !== w.id && !o.minimized && o.zIndex < w.zIndex)
+        .sort((a, b) => b.zIndex - a.zIndex)[0];
+    const backLabel = back ? t('mobile.back') : below ? cleanTitle(below.title) : t('mobile.home');
+
+    return (
+        <motion.div
+            className={`absolute top-0 left-0 flex flex-col overflow-hidden bg-os-panel text-os-panel-text ${w.minimized ? 'hidden' : ''}`}
+            style={{ zIndex: w.zIndex, width: '100%', height: '100%' }}
+            initial={{ x: '100%' }}
+            animate={{ x: 0 }}
+            transition={{ type: 'spring', bounce: 0, duration: 0.3 }}
+            onPointerDown={() => focusWindow(w.id)}
+        >
+            <div className="relative flex items-center h-11 shrink-0 px-2 bg-os-titlebar border-b border-os-border select-none text-os-titlebar-text">
+                <button
+                    onClick={() => (back ? back.goBack() : closeWindow(w.id))}
+                    className="flex items-center max-w-[40%] -ml-1 pr-2 py-2 text-os-accent active:opacity-60"
+                >
+                    <ChevronLeft size={24} strokeWidth={2.25} className="shrink-0" />
+                    <span className="truncate text-[15px] font-medium">{backLabel}</span>
+                </button>
+                <div className="absolute inset-x-0 text-center text-[15px] font-semibold pointer-events-none px-[30%] truncate">
+                    {cleanTitle(w.title)}
+                </div>
+            </div>
+            <div className="flex-1 overflow-auto bg-os-panel relative" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+                {w.content}
+            </div>
+        </motion.div>
+    );
+}
 
 export default function Window({ window: w }: { window: AppWindow }) {
     const { focusWindow, minimizeWindow, maximizeWindow, closeWindow, updateWindowPosition, updateWindowSize } = useOS();
@@ -37,6 +82,8 @@ export default function Window({ window: w }: { window: AppWindow }) {
         window.addEventListener('pointermove', onPointerMove);
         window.addEventListener('pointerup', onPointerUp);
     };
+
+    if (isMobile) return <MobileWindow window={w} />;
 
     return (
         <motion.div
