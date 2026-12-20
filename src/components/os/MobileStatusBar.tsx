@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Battery, Wifi, Menu, X, LayoutGrid, Info, SlidersHorizontal, MonitorPlay, XCircle } from 'lucide-react';
+import { Battery, Wifi, Menu, X, LayoutGrid, Info, SlidersHorizontal, MonitorPlay, XCircle, ChevronDown } from 'lucide-react';
 import { useOS } from '@/context/OSContext';
 import { useLanguage, type Language } from '@/context/LanguageContext';
 import AboutWindow from './apps/AboutWindow';
@@ -30,6 +30,45 @@ const LANGUAGES: Array<{ code: Language; label: string; flag: string }> = [
     { code: 'ja', label: '日本語', flag: '🇯🇵' },
 ];
 
+/** Categoría desplegable de la hoja del menú */
+function Collapsible({
+    title,
+    open,
+    onToggle,
+    children,
+}: {
+    title: string;
+    open: boolean;
+    onToggle: () => void;
+    children: React.ReactNode;
+}) {
+    return (
+        <section>
+            <button
+                onClick={onToggle}
+                aria-expanded={open}
+                className="w-full flex items-center justify-between px-1 py-2 text-[11px] uppercase tracking-wider font-semibold text-os-text/60 active:opacity-60"
+            >
+                {title}
+                <ChevronDown size={16} className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+            </button>
+            <AnimatePresence initial={false}>
+                {open && (
+                    <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="overflow-hidden"
+                    >
+                        <div className="pt-1 pb-1">{children}</div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </section>
+    );
+}
+
 /**
  * Barra superior para móvil y tablet: delgada como la barra de estado de iOS.
  * Los menús del escritorio (Aplicaciones, Documentos, Redes...) viven en una hoja inferior.
@@ -39,6 +78,16 @@ export default function MobileStatusBar() {
     const { t, language, setLanguage } = useLanguage();
 
     const [sheetOpen, setSheetOpen] = useState(false);
+    // categorías desplegadas; se conservan al cerrar y reabrir el menú
+    const [openSections, setOpenSections] = useState<Set<string>>(new Set());
+    const isOpen = (id: string) => openSections.has(id);
+    const toggle = (id: string) =>
+        setOpenSections((prev) => {
+            const next = new Set(prev);
+            if (next.has(id)) next.delete(id);
+            else next.add(id);
+            return next;
+        });
     const [time, setTime] = useState('');
     const [menus, setMenus] = useState<GroupedTopBarItems>({});
 
@@ -172,7 +221,7 @@ export default function MobileStatusBar() {
                                 </div>
                             </div>
 
-                            <div className="px-4 space-y-5">
+                            <div className="px-4 space-y-2">
                                 {/* Idioma */}
                                 <section>
                                     <h3 className="px-1 mb-2 text-[11px] uppercase tracking-wider font-semibold text-os-text/50">
@@ -197,10 +246,7 @@ export default function MobileStatusBar() {
                                 </section>
 
                                 {/* Sistema */}
-                                <section>
-                                    <h3 className="px-1 mb-2 text-[11px] uppercase tracking-wider font-semibold text-os-text/50">
-                                        {t('mobile.system')}
-                                    </h3>
+                                <Collapsible title={t('mobile.system')} open={isOpen('system')} onToggle={() => toggle('system')}>
                                     <div className="space-y-2">
                                         <button
                                             className={rowClass}
@@ -270,14 +316,11 @@ export default function MobileStatusBar() {
                                             </button>
                                         )}
                                     </div>
-                                </section>
+                                </Collapsible>
 
                                 {/* Menús dinámicos (Aplicaciones, Documentos, Redes...) */}
                                 {orderedKeys.map((key) => (
-                                    <section key={key}>
-                                        <h3 className="px-1 mb-2 text-[11px] uppercase tracking-wider font-semibold text-os-text/50">
-                                            {menuLabel(key)}
-                                        </h3>
+                                    <Collapsible key={key} title={menuLabel(key)} open={isOpen(key)} onToggle={() => toggle(key)}>
                                         <div className="space-y-2">
                                             {(menus[key] ?? []).map((item) => {
                                                 const Icon = item.iconName ? getIconComponent(item.iconName) : null;
@@ -299,7 +342,7 @@ export default function MobileStatusBar() {
                                                 );
                                             })}
                                         </div>
-                                    </section>
+                                    </Collapsible>
                                 ))}
                             </div>
                         </motion.div>
