@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Battery, Wifi, Menu, X, LayoutGrid, Info, SlidersHorizontal, MonitorPlay, XCircle } from 'lucide-react';
 import { useOS } from '@/context/OSContext';
@@ -16,6 +16,8 @@ import {
     type GroupedTopBarItems,
 } from '@/services/content';
 import { getIconComponent } from '@/utils/iconMapper';
+import { useIsMobile } from '@/hooks/useMediaQuery';
+import { parsePath } from '@/lib/routes';
 
 /** Altura de la barra de estado (sin contar el área segura del notch) */
 export const STATUS_BAR_HEIGHT = 32;
@@ -67,15 +69,35 @@ export default function MobileStatusBar() {
         return translated !== tKey ? translated : key.charAt(0).toUpperCase() + key.slice(1);
     };
 
-    const run = (action: () => void) => {
+    // ventanas abiertas desde el menú: al volver atrás desde la última, se reabre el menú
+    const isMobile = useIsMobile();
+    const menuOrigin = useRef<Set<string>>(new Set());
+    const prevIds = useRef<string[]>([]);
+    useEffect(() => {
+        const ids = windows.map((w) => w.id);
+        const closed = prevIds.current.filter((id) => !ids.includes(id));
+        prevIds.current = ids;
+        const fromMenu = closed.filter((id) => menuOrigin.current.has(id));
+        fromMenu.forEach((id) => menuOrigin.current.delete(id));
+        if (isMobile && fromMenu.length > 0 && windows.every((w) => w.minimized)) setSheetOpen(true);
+    }, [windows, isMobile]);
+
+    /** Cierra la hoja y ejecuta la acción; si abre una ventana, se indica su id para volver al menú */
+    const run = (action: () => void, windowId?: string) => {
         setSheetOpen(false);
+        if (windowId) menuOrigin.current.add(windowId);
         action();
     };
 
     const openLink = (item: StrapiTopBarItem) => {
         const link = item.href || (item as any).url;
         if (!link || link === '#') return;
-        if (link.toLowerCase().endsWith('.pdf')) {
+        const internal = link.startsWith('/') ? parsePath(link.split('?')[0]).appId : null;
+        if (internal) {
+            // ruta interna (p. ej. /blog): se abre la ventana en vez de recargar la página
+            menuOrigin.current.add(`window-${internal}`);
+            window.dispatchEvent(new CustomEvent('os:open-app', { detail: { appId: internal } }));
+        } else if (link.toLowerCase().endsWith('.pdf')) {
             openWindow(`pdf-${item.documentId}`, item.label, <PdfViewerApp pdfUrl={link} title={item.label} />, {
                 size: { width: 750, height: 850 },
             });
@@ -183,13 +205,15 @@ export default function MobileStatusBar() {
                                         <button
                                             className={rowClass}
                                             onClick={() =>
-                                                run(() =>
-                                                    openWindow(
-                                                        'all-apps',
-                                                        t('topbar.explore_apps').replace('{count}', '10'),
-                                                        <AllAppsWindow />,
-                                                        { size: { width: 560, height: 520 } },
-                                                    ),
+                                                run(
+                                                    () =>
+                                                        openWindow(
+                                                            'all-apps',
+                                                            t('topbar.explore_apps').replace('{count}', '10'),
+                                                            <AllAppsWindow />,
+                                                            { size: { width: 560, height: 520 } },
+                                                        ),
+                                                    'all-apps',
                                                 )
                                             }
                                         >
@@ -199,10 +223,12 @@ export default function MobileStatusBar() {
                                         <button
                                             className={rowClass}
                                             onClick={() =>
-                                                run(() =>
-                                                    openWindow('about-website', t('topbar.about_website'), <AboutWindow />, {
-                                                        size: { width: 340, height: 600 },
-                                                    }),
+                                                run(
+                                                    () =>
+                                                        openWindow('about-website', t('topbar.about_website'), <AboutWindow />, {
+                                                            size: { width: 340, height: 600 },
+                                                        }),
+                                                    'about-website',
                                                 )
                                             }
                                         >
@@ -212,13 +238,15 @@ export default function MobileStatusBar() {
                                         <button
                                             className={rowClass}
                                             onClick={() =>
-                                                run(() =>
-                                                    openWindow(
-                                                        'window-display-options',
-                                                        t('topbar.display_options'),
-                                                        <DisplayOptionsWindow />,
-                                                        { size: { width: 650, height: 600 } },
-                                                    ),
+                                                run(
+                                                    () =>
+                                                        openWindow(
+                                                            'window-display-options',
+                                                            t('topbar.display_options'),
+                                                            <DisplayOptionsWindow />,
+                                                            { size: { width: 650, height: 600 } },
+                                                        ),
+                                                    'window-display-options',
                                                 )
                                             }
                                         >
@@ -230,7 +258,13 @@ export default function MobileStatusBar() {
                                             {t('topbar.start_screensaver')}
                                         </button>
                                         {windows.length > 0 && (
-                                            <button className={rowClass} onClick={() => run(closeAllWindows)}>
+                                            <button
+                                                className={rowClass}
+                                                onClick={() => {
+                                                    menuOrigin.current.clear();
+                                                    run(closeAllWindows);
+                                                }}
+                                            >
                                                 <XCircle size={18} className="text-red-500" />
                                                 {t('topbar.close_all_windows')}
                                             </button>
@@ -251,7 +285,7 @@ export default function MobileStatusBar() {
                                                     <button
                                                         key={item.documentId}
                                                         className={rowClass}
-                                                        onClick={() => run(() => openLink(item))}
+                                                        onClick={() => run(() => openLink(item), `pdf-${item.documentId}`)}
                                                     >
                                                         {Icon && (
                                                             <Icon
